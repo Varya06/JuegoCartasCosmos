@@ -149,7 +149,10 @@ function destruirCartaErrante(jugador,posicion){
 
 //Funcion para quitar una carta del mazo una vez que ha sido entregada
 function entregarCarta(jugador,posicion){
-    const carta = jugador.cartas[posicion];
+    console.log("Posición recibida:", posicion);
+    console.log("Tamaño del mazo:", jugador.cartas.length);
+    console.log("Contenido del mazo:", jugador.cartas);
+    console.log("Carta en esa posición:", jugador.cartas[posicion]);
 
     //Eliminarla de la lista de cartas del jugador 
     jugador.cartas.splice(posicion,1);

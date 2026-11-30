@@ -285,5 +285,5 @@ cartasEstrella[2] = new CartaEstrellaAmarilla();
 //}
 
 //EXPORTAR LAS CLASES 
-export {cartas};
+export {cartas, CartaEstrellaAzul, CartaEstrellaRoja, CartaEstrellaAmarilla};
 export {cartasEstrella};

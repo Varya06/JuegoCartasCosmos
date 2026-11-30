@@ -22,7 +22,8 @@ const jugadores = [
         erranteColocada: false,
         cartaSistemaColocada: false,
         cartaCentralColocada: false,
-        erranteDestruida: false
+        erranteDestruida: false,
+        cartaFusionada: false
     },
     {
         nombre: "Jugador 2",
@@ -36,7 +37,8 @@ const jugadores = [
         erranteColocada: false,
         cartaSistemaColocada: false,
         cartaCentralColocada: false,
-        erranteDestruida: false
+        erranteDestruida: false,
+        cartaFusionada: false
     }
 ];
 
@@ -80,6 +82,10 @@ function siguienteTurno(){
                 jugadores[0].erranteDestruida = false;
             }
 
+            if(jugadores[0].cartaFusionada){
+                jugadores[0].cartaFusionada = false;
+            }
+
         } else {
             console.log("Turno del jugador 2");
             turno += 1; 
@@ -110,6 +116,10 @@ function siguienteTurno(){
 
             if (jugadores[1].erranteDestruida) {
                 jugadores[1].erranteDestruida = false; 
+            }
+
+            if(jugadores[1].cartaFusionada){
+                jugadores[1].cartaFusionada = false;
             }
         }
     } else {

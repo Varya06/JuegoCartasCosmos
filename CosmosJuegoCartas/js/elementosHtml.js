@@ -4,7 +4,7 @@ import {destruirCartaSistema, destruirCartaErrante, entregarCarta,
     obtenerCarta} from "./accionesJugador.js";
 import {jugadores} from "./logicaPartida.js";
 import { interfazCartas } from "./interfazCartas.js";
-import { comprobarOrbita } from "./logicaCartas.js";
+import { comprobarOrbita, fusionarEstrellas } from "./logicaCartas.js";
 
 const boton = document.getElementById("botonCartas");
 const botonSistemaSolar = document.getElementById("botonVerSistema");
@@ -351,6 +351,7 @@ function abrirMazo(jugadorSiguiente,cartaCentral){
 //ABRIR EL MENÚ DE FUSIÓN DE ESTRELLAS Y SELECCIONAR LAS CARTAS A FUSIONAR
 
 let cartasSeleccionadasFusion = [];
+let jugadorActual = jugadores.find(jugador => jugador.turno);
 
 const panelFusion = document.getElementById("panelFusion");
 const fusion1 = document.getElementById("fusion1");
@@ -393,7 +394,31 @@ btnCancelarFusion.addEventListener("click", ()=>{
 //Este botón llamará a la función de fusionar estrellas
 btnFusionar.addEventListener("click",()=>{
     panelFusion.classList.toggle("oculto");
-    //fusionarEstrellas(carta1,carta2);
+    const carta1 = cartasSeleccionadasFusion[0];
+    const carta2 = cartasSeleccionadasFusion[1];
+    //alert("Cartas seleccionadas:",carta1.tipo,carta2.tipo);
+    console.log("carta1:",carta1.carta.tipoEstrella);
+    console.log("carta2:",carta2.carta.tipoEstrella);
+
+    if (jugadorActual.cartaFusionada == false){
+        var fusionada = fusionarEstrellas(jugadorActual,carta1,carta2);
+    } else{
+        alert("Solo puedes fusionar dos cartas cada turno!");
+    }
+
+    if (fusionada){
+        jugadorActual.cartaFusionada = true;
+    }
+    
+    //Reiniciar para que los cambios no se guarden para la próxima vez después de fusionar
+    cartasSeleccionadasFusion = [];
+
+    fusion1.innerHTML = "";
+    fusion2.innerHTML = "";
+
+    // Quitar el resaltado de todas las cartas
+    document.querySelectorAll(".carta")
+        .forEach(carta => carta.classList.remove("seleccionadaFusion"));
 });
 
 // SELECCIONAR CARTAS PARA LA FUSIÓN
@@ -435,17 +460,22 @@ filaCartas.addEventListener("click", (event) => {
         // No permitir seleccionar más de dos cartas
         if (cartasSeleccionadasFusion.length >= 2) return;
 
+
         // Guardar el objeto y su posición
         cartasSeleccionadasFusion.push({
             carta: carta,
             posicion: posicion
         });
 
+        console.log("Cartas seleccionadas:", cartasSeleccionadasFusion);
+
         cartaHTML.classList.add("seleccionadaFusion");
     }
 
     // Actualizar los huecos del panel
     actualizarCartasFusion();
+
+    console.log("Número de cartas:", cartasSeleccionadasFusion.length);
 
 });
 
