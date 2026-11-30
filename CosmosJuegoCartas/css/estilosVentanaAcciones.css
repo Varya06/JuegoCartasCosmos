@@ -1,0 +1,17 @@
+#panelAcciones {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 50%;
+    height: 60%;
+
+    background-color: rgba(79, 173, 231, 0.8);
+
+    z-index: 9999;
+}
+
+.oculto{
+    display: none;
+}

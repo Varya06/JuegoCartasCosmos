@@ -15,12 +15,18 @@
     <link rel="stylesheet" href="../css/estilosPartida.css">
     <link rel="stylesheet" href="../css/estilosSistemaSolar.css">
     <link rel="stylesheet" href="../css/estiloVentanaFusion.css">
+    <link rel="stylesheet" href="../css/estiloVentanaAcciones.css">
 </head>
 
 <body>
-    <a href="menuPrincipal.html">
-        <button id="botonVolver">Volver</button>
-    </a>
+    <div id="botonesIzq">
+        <a href="menuPrincipal.html">
+            <button id="botonVolver">Volver</button>
+        </a>
+
+        <button id="botonAccionesTurno">Acciones posibles</button>
+        
+    </div>
 
     <div id="botones">
         <a>
@@ -203,6 +209,16 @@
             <div class="fusion" id="fusion2"></div>
          </div>
                  
+    </div>
+
+    <div id="panelAcciones" class="oculto">
+        <h1>Acciones que aún puedes realizar este turno:</h1>
+
+        <div id="acciones">
+            <p>Acción 1</p>
+        </div>
+
+        <button id="btnCerrarAcciones">Cerrar</button>
     </div>
 
 
