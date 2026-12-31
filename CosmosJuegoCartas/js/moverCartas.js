@@ -3,6 +3,7 @@
 import {colocarSistemaSolar, cogerCarta, designarErrante, colocarCartaCentral } from "./accionesJugador.js";
 import { abrirMenuCombate} from "./elementosHtml.js";
 import {jugadores} from "./logicaPartida.js"
+import {orbitaAdecuada} from "./logicaCartas.js"
 
 
 const filaCartas = document.getElementById("filaCartas");
@@ -104,13 +105,13 @@ function soltar(e) {
         if (!jugadorActual.cartaSistemaColocada){
 
             // Comprobar que el espacio está vacío
-            if (e.currentTarget.children.length === 0) {
+            if (e.currentTarget.children.length === 0 && orbitaAdecuada(jugadorActual, posicion, orbita)) {
 
                 colocarSistemaSolar(jugadorActual, posicion, orbita);
                 jugadorActual.cartaSistemaColocada = true;
 
             } else {
-                alert("Esta órbita ya está ocupada");
+                alert("No puedes colocar la carta en esta órbita");
             }
 
         } else {

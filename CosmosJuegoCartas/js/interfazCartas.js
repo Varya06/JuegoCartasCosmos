@@ -32,7 +32,7 @@ function interfazCartas(jugador, inicio = 0){
         carta.draggable = true;
         carta.dataset.posicion = i;
         carta.cartaDatos = jugador.cartas[i]; //para que se sepa a qué carta pertenece la imagen
-        carta.src = "../imagenes/" + jugador.cartas[i].tipoEstrella + ".png";
+        carta.src = jugador.cartas[i].imagen;
 
         contenedores[indiceContenedor].appendChild(carta);
     }
@@ -60,7 +60,7 @@ function mostrarErrantes(jugador) {
 
         carta.classList.add("cartaErrante");
 
-        carta.src = "../imagenes/" + jugador.errantes[i].tipoEstrella + ".png";
+        carta.src = jugador.errantes[i].imagen;
 
         contenedores[i].appendChild(carta);
     }
@@ -96,7 +96,7 @@ function mostrarSistemaSolar(jugador) {
 
         imagen.classList.add("cartaSistemaSolar");
 
-        imagen.src = "../imagenes/" + carta.tipoEstrella + ".png";
+        imagen.src = carta.imagen
 
         // Introducir la imagen en el hueco correspondiente
         hueco.appendChild(imagen);
@@ -117,7 +117,7 @@ function mostrarCartaCentral(jugador) {
 
         carta.classList.add("cartaCentral");
 
-        carta.src = "../imagenes/" + jugador.cartaCentral.tipoEstrella + ".png";
+        carta.src = jugador.cartaCentral.imagen
 
         contenedor.appendChild(carta);
     }

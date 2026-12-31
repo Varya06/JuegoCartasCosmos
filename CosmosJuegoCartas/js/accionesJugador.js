@@ -40,13 +40,13 @@ function mazoInicial(jugador){
 //Se forma un mazo incicial de 7 cartas de estrellas 
 function mazoInicialEstrellas(jugador){
     for(let i = 0; i<7; i++){
-        let num = Math.floor(Math.random() * 3);
+        let num = Math.floor(Math.random() * 4);
         jugador.cartas.push(cartasEstrella[num]);
     }
 }
 
 function cogerCarta(jugador){
-    let num = Math.floor(Math.random() * 3);
+    let num = Math.floor(Math.random() * 4);
     let nuevaCarta = cartasEstrella[num];
     console.log("Carta cogida: " + nuevaCarta.tipoEstrella);
     alert("Carta cogida: " + nuevaCarta.tipoEstrella);

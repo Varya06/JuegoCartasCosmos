@@ -85,6 +85,7 @@ class CartaPlanetaGaseoso extends CartaPlaneta {
         super(sistemaSolar,tipo,vida);
         this.ordenFuerza = 5;
         this.imagen = null;
+        this.imagen = "../imagenes/planetaGaseoso.png";
         this.tipoPlaneta = "gaseoso";
         this.puntos = 2;
         this.rareza = "inusual";
@@ -274,6 +275,7 @@ const cartasEstrella = [];
 cartasEstrella[0] = new CartaEstrellaAzul();
 cartasEstrella[1] = new CartaEstrellaRoja();
 cartasEstrella[2] = new CartaEstrellaAmarilla();
+cartasEstrella[3] = new CartaPlanetaGaseoso();
 
 //console.log(cartas); //acceder a la lista de cartas 
 

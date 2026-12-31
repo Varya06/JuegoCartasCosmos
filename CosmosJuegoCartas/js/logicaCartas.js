@@ -17,6 +17,21 @@ function comprobarOrbita(carta, numeroOrbita,jugador) {
     return true; // No hay cartas en órbitas exteriores
 }
 
+//Función para comprobar que cierta carta se pueda poner en la órbita o no
+function orbitaAdecuada(jugador,posicion,orbita) {
+    const carta = jugador.cartas[posicion];
+    const tipoCarta = carta.tipo;
+
+    // Verificar si el tipo de carta que tiene se puede colocar en esa órbita
+    if (orbita > 0 && tipoCarta == "planeta"){
+        return true; 
+    } else if (orbita == 0 && tipoCarta == "estrella"){
+        return true;
+    } else {
+        return false;
+    }
+}
+
 //Función para fusionar dos estrellas en una, al darle al botón de fusionar
 function fusionarEstrellas(jugadorActual, carta1,carta2){
     var cartaFusion = NaN;
@@ -63,4 +78,4 @@ function fusionarEstrellas(jugadorActual, carta1,carta2){
     return fusionada 
 }
 
-export { comprobarOrbita, fusionarEstrellas };
+export { comprobarOrbita, orbitaAdecuada,fusionarEstrellas };
