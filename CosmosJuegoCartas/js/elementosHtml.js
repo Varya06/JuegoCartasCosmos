@@ -507,6 +507,53 @@ function actualizarCartasFusion() {
     });
 }
 
+//VENTANA CON LAS ACCIONES DISPONIBLES ESTE TURNO 
+const botonVerAcciones = document.getElementById("botonVerAcciones");
+
+botonVerAcciones.addEventListener("click", () => {
+    ListaAcciones();
+});
+
+function ListaAcciones(){
+    var jugadorActual = jugadores.find(jugador => jugador.turno);
+    
+    const panelAcciones = document.getElementById("panelAcciones");
+    panelAcciones.classList.toggle("oculto");
+
+    const listaAcciones = document.getElementById("acciones");
+
+    listaAcciones.innerHTML = ""; 
+
+    if (jugadorActual.cartaSistemaColocada == false){
+        let elementoLista = document.createElement("p");
+        elementoLista.innerHTML = "Colocar una carta en tu sistema solar.";
+        listaAcciones.appendChild(elementoLista);
+    }
+
+    if (jugadorActual.erranteColocada == false){
+        let elementoLista = document.createElement("p");
+        elementoLista.innerHTML = "Colocar una carta errante.";
+        listaAcciones.appendChild(elementoLista);
+    }
+
+    if (jugadorActual.erranteDestruida == false){
+        let elementoLista = document.createElement("p");
+        elementoLista.innerHTML = "Destruir una carta del sistema solar.";
+        listaAcciones.appendChild(elementoLista);
+    }
+
+    if (jugadorActual.cartaCentralColocada == false){
+        let elementoLista = document.createElement("p");
+        elementoLista.innerHTML = "Colocar una carta de combate central.";
+        listaAcciones.appendChild(elementoLista);
+    }
+}
+
+const botonCerrarAcciones = document.getElementById("botonCerrarAcciones");
+
+botonCerrarAcciones.addEventListener("click", () => {
+    ListaAcciones();
+});
 
 export{abrirMenuCombate};
 

@@ -315,7 +315,7 @@ a{
     gap: 1px;              /* Separación entre botones */
 }
 
-#botonVerSistema, #botonBatallaEstrellas, #botonFusionarEstrellas{
+#botonVerSistema, #botonVerAcciones, #botonFusionarEstrellas{
     background-repeat: no-repeat;
     background-size: 100% 100%;    
     background-color: rgba(0, 0, 255, 0.908);
@@ -346,7 +346,7 @@ a{
 }
 
 
-#botonBatallaEstrellas:hover{
+#botonVerAcciones:hover{
     filter: brightness(1.3) 
     drop-shadow(0 0 10px rgba(165, 85, 255, 0.8)) 
     drop-shadow(0 0 20px rgba(165, 85, 255, 0.8)) 
